@@ -14,6 +14,7 @@ npm install
 ```bash
 npm run seed
 ```
+cmd /c "where heroku"
 
 4. Run server locally:
 

@@ -24,9 +24,25 @@ const MONGO = process.env.MONGODB_URI || process.env.MONGO_URI || '';
 
 dataStore.init(MONGO)
   .then(() => {
-    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+    const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+    server.on('error', err => {
+      if (err.code === 'EADDRINUSE') {
+        console.error(`Port ${PORT} is already in use. Set PORT to a free port or stop the process using it.`);
+      } else {
+        console.error('Server error:', err);
+      }
+      process.exit(1);
+    });
   })
   .catch(err => {
     console.error('DataStore init error:', err && err.message ? err.message : err);
-    app.listen(PORT, () => console.log(`Server running on port ${PORT} (fallback)`));
+    const server = app.listen(PORT, () => console.log(`Server running on port ${PORT} (fallback)`));
+    server.on('error', err => {
+      if (err.code === 'EADDRINUSE') {
+        console.error(`Port ${PORT} is already in use. Set PORT to a free port or stop the process using it.`);
+      } else {
+        console.error('Server error:', err);
+      }
+      process.exit(1);
+    });
   });
