@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Your Name</h1>
+    <p>Developer • Designer • Problem-solver</p>
+  </header>
+  <main>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div id="projects-list">Loading...</div>
+    </section>
+
+    <section id="add">
+      <h2>Add Project</h2>
+      <form id="project-form">
+        <input name="title" placeholder="Title" required />
+        <textarea name="description" placeholder="Short description" required></textarea>
+        <input name="link" placeholder="Project link (optional)" />
+        <input name="tech" placeholder="Comma-separated tech" />
+        <button type="submit">Add</button>
+      </form>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
